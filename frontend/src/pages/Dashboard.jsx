@@ -78,8 +78,7 @@ const Dashboard = () => {
     };
 
     const copyToClipboard = (roomId) => {
-        const joinLink = `${window.location.origin}/room/${roomId}`;
-        navigator.clipboard.writeText(joinLink).then(() => {
+        navigator.clipboard.writeText(roomId).then(() => {
             setCopiedId(roomId);
             setTimeout(() => setCopiedId(''), 2000);
         });
@@ -183,7 +182,7 @@ const Dashboard = () => {
                                                     : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
                                                 }`}
                                         >
-                                            {copiedId === room.roomId ? 'Copied!' : 'Copy Link'}
+                                            {copiedId === room.roomId ? 'Copied!' : 'Copy Code'}
                                         </button>
                                         <button
                                             onClick={() => handleDeleteRoom(room._id)}

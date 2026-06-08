@@ -39,10 +39,7 @@ const Room = () => {
         return 'idle';
     });
 
-    const [candidateName, setCandidateName] = useState('');
-    const [nameState, setNameState] = useState(() => {
-        return isInterviewer ? (user?.name || '') : (location.state?.candidateName || '');
-    });
+    const nameState = isInterviewer ? (user?.name || '') : (location.state?.candidateName || '');
     const name = isInterviewer ? user?.name : nameState;
 
     const [usersList, setUsersList] = useState([]);
@@ -334,43 +331,31 @@ const Room = () => {
         return str.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
     };
 
-    if (joinStatus === 'idle' || joinStatus === 'rejected') {
+    if (!isInterviewer && (joinStatus === 'idle' || joinStatus === 'rejected')) {
         return (
             <div className="flex items-center justify-center min-h-screen bg-radial from-slate-900 to-slate-950 px-4 font-sans">
-                <div className="w-full max-w-md bg-slate-900/60 backdrop-blur-xl p-8 rounded-2xl border border-slate-800 shadow-2xl transition-all duration-300 hover:border-slate-700">
-                    <div className="text-center mb-6">
-                        <div className="inline-block p-3 rounded-full bg-emerald-500/10 text-emerald-450 border border-emerald-500/20 mb-4 animate-pulse">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 16l-4-4 4-4m8 0l4 4-4 4m-2-12l-4 16" />
-                            </svg>
-                        </div>
-                        <h2 className="text-3xl font-extrabold text-white tracking-tight font-display">Join CodeRoom</h2>
-                        <p className="text-slate-400 text-sm mt-1">Please enter your name to connect to the session</p>
+                <div className="w-full max-w-md bg-slate-900/60 backdrop-blur-xl p-8 rounded-2xl border border-slate-800 shadow-2xl text-center">
+                    <div className="inline-block p-3 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 mb-4">
+                        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
                     </div>
-
+                    <h2 className="text-2xl font-extrabold text-white tracking-tight font-display mb-2">Direct Access Denied</h2>
+                    <p className="text-slate-400 text-xs mb-6 max-w-xs mx-auto">
+                        Candidates cannot access interview rooms directly. Please use the Room Code and enter your details from the landing page.
+                    </p>
                     {errorMessage && (
-                        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-4 rounded-xl text-sm text-center mb-4 font-medium flex items-center justify-center gap-2">
-                            <span className="h-2 w-2 rounded-full bg-rose-500"></span>
+                        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-3 rounded-xl text-xs text-center mb-4 font-medium flex items-center justify-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
                             {errorMessage}
                         </div>
                     )}
-
-                    <form onSubmit={(e) => { e.preventDefault(); if (candidateName.trim()) { setNameState(candidateName); setJoinStatus('requesting'); } }} className="space-y-4">
-                        <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Full Name</label>
-                            <input
-                                type="text"
-                                required
-                                value={candidateName}
-                                onChange={(e) => setCandidateName(e.target.value)}
-                                placeholder="e.g. John Doe"
-                                className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none transition-all duration-200"
-                            />
-                        </div>
-                        <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition-all duration-150 shadow-lg shadow-emerald-600/20">
-                            Join Live Session
-                        </button>
-                    </form>
+                    <button
+                        onClick={() => navigate('/')}
+                        className="w-full bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-300 font-semibold py-2.5 rounded-xl transition-all duration-150 text-xs active:scale-[0.98]"
+                    >
+                        Go to Home Page
+                    </button>
                 </div>
             </div>
         );
